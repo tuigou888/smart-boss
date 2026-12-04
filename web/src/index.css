@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070b14;
+  --color-panel: #0d1424;
+  --color-panel2: #121c33;
+  --color-line: #1d2b47;
+  --color-cyan: #38e8ff;
+  --color-amber: #ffb454;
+  --color-muted: #7f8fb0;
+  --color-ink-text: #dbe7ff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(56, 232, 255, 0.09), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255, 180, 84, 0.06), transparent 60%), #070b14;
+    color: var(--color-ink-text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(18, 28, 51, 0.85), rgba(13, 20, 36, 0.85));
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(56, 232, 255, 0.25), 0 8px 30px -12px rgba(56, 232, 255, 0.45);
+}
+
+.num {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #223257;
+  border-radius: 999px;
+}
