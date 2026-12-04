@@ -4,6 +4,7 @@ import { api } from '../api';
 import { ActivityPanel, NotesPanel } from '../components/ActivityPanel';
 import { AiPanel } from '../components/AiPanel';
 import { MembersPanel } from '../components/MembersPanel';
+import { RollingNumber } from '../components/RollingNumber';
 import { StageCard } from '../components/StageCard';
 import { useApp } from '../store';
 import type { ProjectDetail as Detail } from '../types';
@@ -34,7 +35,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
   if (error) {
     return (
       <div className="space-y-4">
-        <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink-text">
+        <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm btn-ghost">
           <ArrowLeft className="h-4 w-4" /> 返回
         </button>
         <div className="text-sm text-amber">{error}</div>
@@ -71,12 +72,12 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
   };
 
   return (
-    <div className="space-y-6">
-      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink-text">
+    <div className="view space-y-6">
+      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm btn-ghost">
         <ArrowLeft className="h-4 w-4" /> 返回
       </button>
 
-      <header className="panel p-5 space-y-4">
+      <header className="panel cut p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -86,7 +87,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
                   <Lock className="h-3 w-3" /> 私人 · 仅你可见
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-cyan/10 border border-cyan/30 text-cyan">
+                <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-vivid/10 border border-vivid/30 text-accent">
                   <Users className="h-3 w-3" /> 共享 · {detail.members.length} 人
                 </span>
               )}
@@ -101,7 +102,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
           {detail.canEdit && (
             <button
               onClick={() => setShowSettings((v) => !v)}
-              className="p-2 rounded-lg border hairline text-muted hover:text-cyan"
+              className="p-2 btn-line"
               title="项目设置"
             >
               <Settings2 className="h-4 w-4" />
@@ -114,10 +115,12 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
             <span>
               {progress.doneStages}/{progress.totalStages} 阶段 · {progress.doneTasks}/{progress.totalTasks} 待办
             </span>
-            <span className="num text-ink-text">{progress.percent}%</span>
+            <span className="shrink-0">
+              <RollingNumber value={progress.percent} className="display text-ink-text text-sm" />%
+            </span>
           </div>
-          <div className="h-1.5 rounded-full bg-ink overflow-hidden">
-            <div className="h-full bg-cyan transition-all" style={{ width: `${progress.percent}%` }} />
+          <div className="meter">
+            <div className="meter-fill" style={{ width: `${progress.percent}%` }} />
           </div>
           {project.deadline && <div className="text-[11px] text-muted mt-2">期望完成：{formatDate(project.deadline)}</div>}
         </div>
@@ -132,9 +135,9 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
               <button
                 onClick={() => patchProject({ visibility: project.visibility === 'shared' ? 'private' : 'shared' })}
                 disabled={!isOwner}
-                className={`px-3 py-1.5 rounded-lg border ${
-                  project.visibility === 'shared' ? 'border-cyan/40 text-cyan' : 'hairline text-muted'
-                } disabled:opacity-50`}
+                className={`px-3 py-1.5 disabled:opacity-50 ${
+                  project.visibility === 'shared' ? 'btn-tonal' : 'btn-line'
+                }`}
               >
                 {project.visibility === 'shared' ? '已共享' : '私人'}
               </button>
@@ -147,9 +150,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
               </div>
               <button
                 onClick={() => patchProject({ aiFollowup: !project.ai_followup })}
-                className={`px-3 py-1.5 rounded-lg border ${
-                  project.ai_followup ? 'border-cyan/40 text-cyan' : 'hairline text-muted'
-                }`}
+                className={`px-3 py-1.5 ${project.ai_followup ? 'btn-tonal' : 'btn-line'}`}
               >
                 {project.ai_followup ? '已开启' : '已关闭'}
               </button>
@@ -157,7 +158,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
 
             {isOwner && (
               <div className="flex justify-end">
-                <button onClick={removeProject} className="inline-flex items-center gap-1.5 text-amber hover:underline">
+                <button onClick={removeProject} className="inline-flex items-center gap-1.5 btn-ghost btn-warn">
                   <Trash2 className="h-3.5 w-3.5" /> 删除项目
                 </button>
               </div>
@@ -192,12 +193,12 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
                 value={newStage}
                 onChange={(e) => setNewStage(e.target.value)}
                 placeholder="手动加一个阶段"
-                className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-xs outline-none focus:border-cyan/60"
+                className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-xs outline-none focus:border-vivid/60"
               />
               <button
                 type="submit"
                 disabled={addingStage || !newStage.trim()}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border hairline text-xs text-muted hover:text-cyan hover:border-cyan/40 disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-3 py-2 text-xs btn-line disabled:opacity-50"
               >
                 <Plus className="h-3.5 w-3.5" /> 添加
               </button>
@@ -218,9 +219,7 @@ export function ProjectDetail({ id, onBack, onDeleted }: { id: string; onBack: (
               <button
                 key={key}
                 onClick={() => setTab(key)}
-                className={`flex-1 py-1.5 text-xs rounded-md transition ${
-                  tab === key ? 'bg-cyan/15 text-cyan border border-cyan/40' : 'text-muted hover:text-ink-text'
-                }`}
+                className={`flex-1 py-1.5 text-xs ${tab === key ? 'btn-tonal' : 'btn-ghost'}`}
               >
                 {label}
               </button>

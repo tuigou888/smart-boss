@@ -100,7 +100,7 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-20 md:bottom-6 h-13 w-13 rounded-full bg-cyan text-ink grid place-items-center glow hover:brightness-110"
+        className="fixed right-5 bottom-20 md:bottom-6 h-13 w-13 orb"
         title="跟管家说话"
       >
         <Mic className="h-5 w-5" />
@@ -120,7 +120,7 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
                   setAlwaysOn(false);
                   stop();
                 }}
-                className="p-1.5 rounded-lg border hairline text-muted hover:text-ink-text"
+                className="p-1.5 btn-line"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -131,14 +131,14 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
               {turns.map((turn) => (
                 <div key={turn.id} className="space-y-1">
                   <div className="text-xs text-muted">你：{turn.said}</div>
-                  <div className="rounded-lg border border-cyan/30 bg-cyan/5 p-2.5 text-sm">{turn.reply}</div>
+                  <div className="rounded-lg border border-vivid/30 bg-vivid/5 p-2.5 text-sm">{turn.reply}</div>
                   {turn.projectId && (
                     <button
                       onClick={() => {
                         onOpenProject(turn.projectId!);
                         setOpen(false);
                       }}
-                      className="text-xs text-cyan hover:underline"
+                      className="text-xs text-accent hover:underline"
                     >
                       打开项目 →
                     </button>
@@ -160,12 +160,12 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && send(input)}
                 placeholder="也可以直接打字"
-                className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-sm outline-none focus:border-cyan/60"
+                className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-sm outline-none focus:border-vivid/60"
               />
               <button
                 onClick={() => send(input)}
                 disabled={busy || !input.trim()}
-                className="px-3 rounded-lg bg-cyan text-ink disabled:opacity-50"
+                className="px-3 btn-primary disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -175,8 +175,8 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => (listening && !alwaysOn ? stop() : start(false))}
-                  className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg border text-sm ${
-                    listening && !alwaysOn ? 'border-cyan text-cyan bg-cyan/10' : 'hairline text-muted hover:text-ink-text'
+                  className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-sm ${
+                    listening && !alwaysOn ? 'btn-tonal' : 'btn-line'
                   }`}
                 >
                   {listening && !alwaysOn ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -184,9 +184,7 @@ export function VoiceButton({ onOpenProject }: { onOpenProject: (id: string) => 
                 </button>
                 <button
                   onClick={toggleAlwaysOn}
-                  className={`px-3 py-2.5 rounded-lg border text-xs ${
-                    alwaysOn ? 'border-cyan text-cyan bg-cyan/10' : 'hairline text-muted hover:text-ink-text'
-                  }`}
+                  className={`px-3 py-2.5 text-xs ${alwaysOn ? 'btn-tonal' : 'btn-line'}`}
                   title="页面开着时一直听，喊「管家」加指令"
                 >
                   {alwaysOn ? '常驻聆听中' : '常驻聆听'}

@@ -83,7 +83,7 @@ export function MembersPanel({
         <ul className="space-y-2">
           {detail.members.map((member) => (
             <li key={member.id} className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-full bg-cyan/15 border border-cyan/30 grid place-items-center text-xs text-cyan">
+              <div className="h-8 w-8 rounded-full bg-vivid/15 border border-vivid/30 grid place-items-center text-xs text-accent">
                 {member.name.slice(0, 1)}
               </div>
               <div className="flex-1 min-w-0">
@@ -103,7 +103,7 @@ export function MembersPanel({
                       setTarget(member.id);
                       setMode('nudge');
                     }}
-                    className="p-1.5 rounded-lg border hairline text-muted hover:text-cyan hover:border-cyan/40"
+                    className="p-1.5 btn-line"
                     title="提醒他"
                   >
                     <Bell className="h-3.5 w-3.5" />
@@ -114,7 +114,7 @@ export function MembersPanel({
                         setTarget(member.id);
                         setMode('handover');
                       }}
-                      className="p-1.5 rounded-lg border hairline text-muted hover:text-cyan hover:border-cyan/40"
+                      className="p-1.5 btn-line"
                       title="交接工作"
                     >
                       <ArrowRightLeft className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export function MembersPanel({
                   {isOwner && member.role !== 'owner' && (
                     <button
                       onClick={() => remove(member.id)}
-                      className="p-1.5 rounded-lg border hairline text-muted hover:text-amber"
+                      className="p-1.5 btn-line btn-warn"
                       title="移出项目"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export function MembersPanel({
             {isOwner && (
               <button
                 onClick={() => cancelInvite(invite.id)}
-                className="p-1.5 rounded-lg border hairline text-muted hover:text-amber"
+                className="p-1.5 btn-line btn-warn"
                 title="撤销邀请"
               >
                 <X className="h-3.5 w-3.5" />
@@ -160,8 +160,8 @@ export function MembersPanel({
         ))}
 
         {target && (
-          <form onSubmit={submit} className="rounded-lg border border-cyan/30 bg-cyan/5 p-3 space-y-2">
-            <div className="text-xs text-cyan">
+          <form onSubmit={submit} className="rounded-lg border border-vivid/30 bg-vivid/5 p-3 space-y-2">
+            <div className="text-xs text-accent">
               {mode === 'nudge' ? '提醒' : '交接给'} {detail.members.find((m) => m.id === target)?.name}
             </div>
             {mode === 'nudge' ? (
@@ -204,13 +204,13 @@ export function MembersPanel({
               </>
             )}
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setTarget(null)} className="px-2.5 py-1.5 text-xs text-muted">
+              <button type="button" onClick={() => setTarget(null)} className="px-2.5 py-1.5 text-xs btn-ghost">
                 取消
               </button>
               <button
                 type="submit"
                 disabled={busy}
-                className="px-3 py-1.5 rounded-lg bg-cyan text-ink text-xs font-medium disabled:opacity-50"
+                className="px-3 py-1.5 btn-primary text-xs disabled:opacity-50"
               >
                 {mode === 'nudge' ? '发送提醒' : '发起交接'}
               </button>
@@ -222,7 +222,7 @@ export function MembersPanel({
       {isOwner && (
         <div className="panel p-4 space-y-3">
           <div className="flex items-center gap-2 text-sm font-medium">
-            <UserPlus className="h-4 w-4 text-cyan" /> 邀请参与人
+            <UserPlus className="h-4 w-4 text-accent" /> 邀请参与人
           </div>
           {!isShared ? (
             <p className="text-xs text-muted">这是私人项目，只有你能看到。想让别人参与，先在项目设置里改成共享。</p>
@@ -234,7 +234,7 @@ export function MembersPanel({
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="对方的邮箱（还没注册也行）"
-                className="flex-1 min-w-40 rounded-lg bg-ink/70 border hairline px-2.5 py-2 text-xs outline-none focus:border-cyan/60"
+                className="flex-1 min-w-40 rounded-lg bg-ink/70 border hairline px-2.5 py-2 text-xs outline-none focus:border-vivid/60"
               />
               <select
                 value={role}
@@ -247,7 +247,7 @@ export function MembersPanel({
               <button
                 type="submit"
                 disabled={busy}
-                className="px-3 py-2 rounded-lg bg-cyan text-ink text-xs font-medium disabled:opacity-50"
+                className="px-3 py-2 btn-primary text-xs disabled:opacity-50"
               >
                 邀请
               </button>

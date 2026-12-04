@@ -68,7 +68,7 @@ export function ActivityPanel({ events }: { events: EventItem[] }) {
       <ul className="space-y-2.5">
         {events.map((event) => (
           <li key={event.id} className="flex gap-2 text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan mt-1.5 shrink-0" />
+            <span className="h-1.5 w-1.5 rounded-full bg-vivid mt-1.5 shrink-0" />
             <div className="min-w-0">
               <div className="text-ink-text leading-relaxed">{describe(event)}</div>
               <div className="text-[11px] text-muted">
@@ -113,7 +113,7 @@ export function NotesPanel({
         <span>·</span>
         <span>{relativeTime(note.created_at)}</span>
         {note.visibility === 'private' && (
-          <span className="inline-flex items-center gap-1 text-cyan">
+          <span className="inline-flex items-center gap-1 text-accent">
             <Lock className="h-3 w-3" /> 仅我可见
           </span>
         )}
@@ -130,7 +130,7 @@ export function NotesPanel({
           onChange={(e) => setBody(e.target.value)}
           rows={3}
           placeholder="记点什么：会议结论、联系人、注意事项"
-          className="w-full rounded-lg bg-ink/70 border hairline px-2.5 py-2 text-xs outline-none focus:border-cyan/60"
+          className="w-full rounded-lg bg-ink/70 border hairline px-2.5 py-2 text-xs outline-none focus:border-vivid/60"
         />
         <div className="flex items-center gap-3">
           <label className="inline-flex items-center gap-1.5 text-xs text-muted">
@@ -141,7 +141,7 @@ export function NotesPanel({
           <button
             type="submit"
             disabled={busy || !body.trim()}
-            className="px-3 py-1.5 rounded-lg bg-cyan text-ink text-xs font-medium disabled:opacity-50"
+            className="px-3 py-1.5 btn-primary text-xs disabled:opacity-50"
           >
             保存
           </button>

@@ -4,7 +4,7 @@ import { api } from '../api';
 import type { Advice, ProjectDetail } from '../types';
 
 const STATUS_BADGE: Record<string, { label: string; style: string }> = {
-  on_track: { label: '节奏正常', style: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' },
+  on_track: { label: '节奏正常', style: 'text-ok border-ok/30 bg-ok/10' },
   at_risk: { label: '有风险', style: 'text-amber border-amber/40 bg-amber/10' },
   stalled: { label: '停滞了', style: 'text-amber border-amber/40 bg-amber/10' },
 };
@@ -60,12 +60,12 @@ export function AiPanel({
       <div className="panel p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-medium">
-            <Sparkles className="h-4 w-4 text-cyan" /> AI 管家怎么看
+            <Sparkles className="h-4 w-4 text-accent" /> AI 管家怎么看
           </div>
           <button
             onClick={runAdvise}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan/15 text-cyan border border-cyan/40 text-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 btn-tonal text-xs disabled:opacity-50"
           >
             {busy === 'advise' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
             分析当前进展
@@ -75,7 +75,7 @@ export function AiPanel({
         {!advice && <p className="text-xs text-muted">点一下，管家会告诉你现在卡在哪、下一步该做什么。</p>}
 
         {advice && (
-          <div className="space-y-3">
+          <div className="holo space-y-3">
             <div className="flex items-center gap-2">
               <span className={`text-[11px] px-2 py-0.5 rounded-full border ${STATUS_BADGE[advice.status].style}`}>
                 {STATUS_BADGE[advice.status].label}
@@ -89,7 +89,7 @@ export function AiPanel({
                 <div className="text-xs text-muted">建议的下一步</div>
                 {advice.nextActions.map((action, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm">
-                    <ArrowRight className="h-4 w-4 text-cyan shrink-0 mt-0.5" />
+                    <ArrowRight className="h-4 w-4 text-accent shrink-0 mt-0.5" />
                     <span>{action}</span>
                   </div>
                 ))}
@@ -122,7 +122,7 @@ export function AiPanel({
                 key={text}
                 onClick={() => runReplan(text)}
                 disabled={busy !== null}
-                className="text-[11px] px-2.5 py-1 rounded-full border hairline text-muted hover:text-cyan hover:border-cyan/40 disabled:opacity-50"
+                className="text-[11px] px-2.5 py-1 chip disabled:opacity-50"
               >
                 {text}
               </button>
@@ -135,20 +135,20 @@ export function AiPanel({
               onChange={(e) => setInstruction(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && runReplan(instruction)}
               placeholder="用大白话说想怎么改"
-              className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-xs outline-none focus:border-cyan/60"
+              className="flex-1 rounded-lg bg-ink/70 border hairline px-3 py-2 text-xs outline-none focus:border-vivid/60"
             />
             <button
               onClick={() => runReplan(instruction)}
               disabled={busy !== null || !instruction.trim()}
-              className="px-3 py-2 rounded-lg bg-cyan text-ink text-xs font-medium disabled:opacity-50"
+              className="px-3 py-2 btn-primary text-xs disabled:opacity-50"
             >
               {busy === 'replan' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : '调整'}
             </button>
           </div>
 
           {changes.length > 0 && (
-            <div className="rounded-lg border border-cyan/30 bg-cyan/5 p-3 space-y-1">
-              <div className="text-xs text-cyan">这次改了：</div>
+            <div className="holo rounded-lg border border-vivid/30 bg-vivid/5 p-3 space-y-1">
+              <div className="text-xs text-accent">这次改了：</div>
               {changes.map((change, i) => (
                 <div key={i} className="text-xs text-ink-text">
                   · {change}

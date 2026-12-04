@@ -26,7 +26,7 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="view max-w-3xl space-y-6">
       <div>
         <h1 className="text-xl font-semibold">收件箱</h1>
         <p className="text-sm text-muted mt-1">到点的提醒、别人催你的事、等你确认的交接。</p>
@@ -39,7 +39,7 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
         <>
           <section className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
-              <Clock className="h-4 w-4 text-cyan" /> 提醒
+              <Clock className="h-4 w-4 text-accent" /> 提醒
             </div>
             {data.reminders.length === 0 && <div className="text-xs text-muted">没有待处理的提醒</div>}
             {data.reminders.map((reminder) => (
@@ -54,7 +54,7 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
                 </div>
                 <button
                   onClick={() => act(() => api.updateReminder(reminder.id, 'done'))}
-                  className="p-2 rounded-lg border hairline text-muted hover:text-cyan"
+                  className="p-2 btn-line"
                   title="标记已处理"
                 >
                   <Check className="h-4 w-4" />
@@ -65,14 +65,14 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
 
           <section className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
-              <Bell className="h-4 w-4 text-cyan" /> 别人提醒我
+              <Bell className="h-4 w-4 text-accent" /> 别人提醒我
             </div>
             {data.nudges.length === 0 && <div className="text-xs text-muted">没有新提醒</div>}
             {data.nudges.map((nudge) => (
               <div key={nudge.id} className="panel p-3 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="text-sm">
-                    <span className="text-cyan">{nudge.from_name}</span>：{nudge.message}
+                    <span className="text-accent">{nudge.from_name}</span>：{nudge.message}
                   </div>
                   <div className="text-[11px] text-muted">
                     {relativeTime(nudge.created_at)}
@@ -82,14 +82,14 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
                   </div>
                 </div>
                 {nudge.project_id && (
-                  <button onClick={() => onOpen(nudge.project_id)} className="text-xs text-muted hover:text-cyan">
+                  <button onClick={() => onOpen(nudge.project_id)} className="text-xs btn-ghost">
                     去看
                   </button>
                 )}
                 {nudge.status === 'pending' && (
                   <button
                     onClick={() => act(() => api.ackNudge(nudge.id))}
-                    className="px-2.5 py-1.5 rounded-lg bg-cyan/15 text-cyan border border-cyan/40 text-xs"
+                    className="px-2.5 py-1.5 btn-tonal text-xs"
                   >
                     知道了
                   </button>
@@ -100,13 +100,13 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
 
           <section className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
-              <ArrowRightLeft className="h-4 w-4 text-cyan" /> 工作交接
+              <ArrowRightLeft className="h-4 w-4 text-accent" /> 工作交接
             </div>
             {data.handovers.length === 0 && <div className="text-xs text-muted">没有待确认的交接</div>}
             {data.handovers.map((handover) => (
               <div key={handover.id} className="panel p-3 space-y-2">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-cyan">{handover.from_name}</span> 想交接给你
+                  <span className="text-accent">{handover.from_name}</span> 想交接给你
                   <span className="text-[11px] text-muted">{relativeTime(handover.created_at)}</span>
                 </div>
                 <div className="text-sm whitespace-pre-wrap">{handover.summary}</div>
@@ -115,7 +115,7 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
                 )}
                 <div className="flex items-center gap-2">
                   {handover.project_id && (
-                    <button onClick={() => onOpen(handover.project_id)} className="text-xs text-muted hover:text-cyan">
+                    <button onClick={() => onOpen(handover.project_id)} className="text-xs btn-ghost">
                       看项目
                     </button>
                   )}
@@ -124,13 +124,13 @@ export function Inbox({ onOpen }: { onOpen: (projectId: string) => void }) {
                     <>
                       <button
                         onClick={() => act(() => api.respondHandover(handover.id, true))}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan text-ink text-xs font-medium"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 btn-primary text-xs"
                       >
                         <Check className="h-3.5 w-3.5" /> 接受
                       </button>
                       <button
                         onClick={() => act(() => api.respondHandover(handover.id, false))}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border hairline text-xs text-muted hover:text-amber"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 btn-line btn-warn text-xs"
                       >
                         <X className="h-3.5 w-3.5" /> 拒绝
                       </button>

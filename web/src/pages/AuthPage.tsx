@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { ThemeSwitch } from '../components/ThemeSwitch';
 import { useApp } from '../store';
 
 export function AuthPage() {
@@ -26,28 +27,27 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-full flex items-center justify-center px-4 py-12">
+    <div className="view min-h-full flex items-center justify-center px-4 py-12">
+      <ThemeSwitch className="fixed top-4 right-4" />
       <div className="w-full max-w-md">
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-11 w-11 rounded-xl bg-cyan/15 border border-cyan/40 grid place-items-center glow">
-            <Sparkles className="h-5 w-5 text-cyan" />
+          <div className="core h-12 w-12">
+            <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-lg font-semibold tracking-wide">SMART BOSS</div>
+            <div className="display text-lg font-semibold">SMART BOSS</div>
             <div className="text-sm text-muted">你的 AI 管家 · 盯事、拆流程、推进度</div>
           </div>
         </div>
 
-        <form onSubmit={submit} className="panel p-6 space-y-4">
+        <form onSubmit={submit} className="panel cut p-6 space-y-4">
           <div className="flex gap-2 p-1 rounded-lg bg-ink/60 border hairline">
             {(['login', 'register'] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`flex-1 py-2 text-sm rounded-md transition ${
-                  mode === m ? 'bg-cyan/15 text-cyan border border-cyan/40' : 'text-muted hover:text-ink-text'
-                }`}
+                className={`flex-1 py-2 text-sm ${mode === m ? 'btn-tonal' : 'btn-ghost'}`}
               >
                 {m === 'login' ? '登录' : '注册'}
               </button>
@@ -62,7 +62,7 @@ export function AuthPage() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder="比如：老王"
-                className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-cyan/60"
+                className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-vivid/60"
               />
             </label>
           )}
@@ -75,7 +75,7 @@ export function AuthPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-cyan/60"
+              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-vivid/60"
             />
           </label>
 
@@ -88,7 +88,7 @@ export function AuthPage() {
               required
               minLength={6}
               placeholder="至少 6 位"
-              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-cyan/60"
+              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-vivid/60"
             />
           </label>
 
@@ -97,7 +97,7 @@ export function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-2.5 rounded-lg bg-cyan text-ink font-medium text-sm hover:brightness-110 disabled:opacity-50"
+            className="w-full py-2.5 btn-primary text-sm disabled:opacity-50"
           >
             {busy ? '请稍候…' : mode === 'login' ? '进入' : '创建账号'}
           </button>

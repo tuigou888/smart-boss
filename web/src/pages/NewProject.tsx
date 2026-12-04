@@ -78,8 +78,8 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink-text">
+    <div className="view max-w-3xl space-y-6">
+      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm btn-ghost">
         <ArrowLeft className="h-4 w-4" /> 返回
       </button>
 
@@ -96,7 +96,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
             onChange={(e) => setGoal(e.target.value)}
             rows={3}
             placeholder="比如：下周要招一个前端工程师 / 把客厅重新装修一遍 / 筹备一场新品发布会"
-            className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-cyan/60"
+            className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-vivid/60"
           />
         </label>
 
@@ -107,7 +107,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
             onChange={(e) => setContext(e.target.value)}
             rows={2}
             placeholder="预算、时间限制、涉及的人、已经做了什么"
-            className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-cyan/60"
+            className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2.5 text-sm outline-none focus:border-vivid/60"
           />
         </label>
 
@@ -118,7 +118,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2 text-sm outline-none focus:border-cyan/60"
+              className="mt-1 w-full rounded-lg bg-ink/70 border hairline px-3 py-2 text-sm outline-none focus:border-vivid/60"
             />
           </label>
 
@@ -128,8 +128,8 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
               <button
                 type="button"
                 onClick={() => setVisibility('private')}
-                className={`flex items-center justify-center gap-1.5 py-2 rounded-lg border text-sm ${
-                  visibility === 'private' ? 'border-cyan/50 bg-cyan/10 text-cyan' : 'hairline text-muted'
+                className={`flex items-center justify-center gap-1.5 py-2 text-sm ${
+                  visibility === 'private' ? 'btn-tonal' : 'btn-line'
                 }`}
               >
                 <Lock className="h-3.5 w-3.5" /> 私人
@@ -137,8 +137,8 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
               <button
                 type="button"
                 onClick={() => setVisibility('shared')}
-                className={`flex items-center justify-center gap-1.5 py-2 rounded-lg border text-sm ${
-                  visibility === 'shared' ? 'border-cyan/50 bg-cyan/10 text-cyan' : 'hairline text-muted'
+                className={`flex items-center justify-center gap-1.5 py-2 text-sm ${
+                  visibility === 'shared' ? 'btn-tonal' : 'btn-line'
                 }`}
               >
                 <Users className="h-3.5 w-3.5" /> 共享
@@ -152,7 +152,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
         <button
           onClick={decompose}
           disabled={busy || !goal.trim()}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cyan text-ink text-sm font-medium disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 btn-primary text-sm disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
           {plan ? '重新拆解' : '让 AI 拆解流程'}
@@ -160,10 +160,10 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
       </div>
 
       {plan && (
-        <div className="panel p-5 space-y-4">
+        <div className="panel cut p-5 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium">{plan.summary}</span>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-cyan/10 border border-cyan/30 text-cyan">
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-vivid/10 border border-vivid/30 text-accent">
               {COMPLEXITY_LABEL[plan.complexity] ?? plan.complexity}
             </span>
             <span className="text-[11px] px-2 py-0.5 rounded-full bg-ink/70 border hairline text-muted">
@@ -176,14 +176,14 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
             {plan.stages.map((stage, index) => (
               <div key={index} className="rounded-lg border hairline bg-ink/40 p-3 space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="num text-xs text-cyan w-6">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="num text-xs text-accent w-6">{String(index + 1).padStart(2, '0')}</span>
                   <input
                     value={stage.title}
                     onChange={(e) => updateStage(index, { title: e.target.value })}
-                    className="flex-1 bg-transparent text-sm font-medium outline-none focus:text-cyan"
+                    className="bare flex-1 bg-transparent text-sm font-medium outline-none focus:text-accent"
                   />
                   <span className="num text-[11px] text-muted">第 {stage.dueInDays} 天</span>
-                  <button onClick={() => removeStage(index)} className="text-muted hover:text-amber" title="删掉这个阶段">
+                  <button onClick={() => removeStage(index)} className="p-1 btn-line btn-warn" title="删掉这个阶段">
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -191,7 +191,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
                   value={stage.goal}
                   onChange={(e) => updateStage(index, { goal: e.target.value })}
                   placeholder="这一步要达成什么"
-                  className="w-full bg-transparent text-xs text-muted outline-none"
+                  className="bare w-full bg-transparent text-xs text-muted outline-none"
                 />
                 <ul className="space-y-1">
                   {stage.tasks.map((task, taskIndex) => (
@@ -204,11 +204,11 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
                             tasks: stage.tasks.map((t, i) => (i === taskIndex ? e.target.value : t)),
                           })
                         }
-                        className="flex-1 bg-transparent outline-none focus:text-cyan"
+                        className="bare flex-1 bg-transparent outline-none focus:text-accent"
                       />
                       <button
                         onClick={() => updateStage(index, { tasks: stage.tasks.filter((_, i) => i !== taskIndex) })}
-                        className="text-muted hover:text-amber"
+                        className="px-1 btn-ghost btn-warn"
                       >
                         ×
                       </button>
@@ -217,7 +217,7 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
                 </ul>
                 <button
                   onClick={() => updateStage(index, { tasks: [...stage.tasks, '新的待办'] })}
-                  className="text-[11px] text-muted hover:text-cyan"
+                  className="text-[11px] btn-ghost"
                 >
                   + 加一条待办
                 </button>
@@ -226,14 +226,14 @@ export function NewProject({ onDone, onBack }: { onDone: (id: string) => void; o
           </div>
 
           <div className="flex items-center gap-3">
-            <button onClick={addStage} className="inline-flex items-center gap-1 text-xs text-muted hover:text-cyan">
+            <button onClick={addStage} className="inline-flex items-center gap-1 text-xs btn-ghost">
               <Plus className="h-3.5 w-3.5" /> 加一个阶段
             </button>
             <div className="flex-1" />
             <button
               onClick={create}
               disabled={busy || plan.stages.length === 0}
-              className="px-4 py-2.5 rounded-lg bg-cyan text-ink text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2.5 btn-primary text-sm disabled:opacity-50"
             >
               {busy ? '创建中…' : `按这个流程创建（${plan.stages.length} 步）`}
             </button>

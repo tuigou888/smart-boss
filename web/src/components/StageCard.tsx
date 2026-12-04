@@ -13,9 +13,9 @@ const STATUS_OPTIONS = [
 
 const STATUS_STYLE: Record<string, string> = {
   pending: 'text-muted border-line',
-  active: 'text-cyan border-cyan/40 bg-cyan/10',
+  active: 'text-accent border-vivid/40 bg-vivid/10',
   blocked: 'text-amber border-amber/40 bg-amber/10',
-  done: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
+  done: 'text-ok border-ok/30 bg-ok/10',
 };
 
 interface Props {
@@ -72,13 +72,13 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
   const nameOf = (userId: string | null) => members.find((m) => m.id === userId)?.name ?? '未指派';
 
   return (
-    <div className={`panel p-4 transition ${stage.status === 'active' ? 'glow' : ''}`}>
+    <div className={`panel lift p-4 ${stage.status === 'active' ? 'glow' : ''}`}>
       <div className="flex items-start gap-3">
-        <span className="num text-xs text-cyan pt-1">{String(index + 1).padStart(2, '0')}</span>
+        <span className="num text-xs text-accent pt-1">{String(index + 1).padStart(2, '0')}</span>
 
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <button onClick={() => setOpen((v) => !v)} className="text-left font-medium hover:text-cyan transition">
+            <button onClick={() => setOpen((v) => !v)} className="text-left font-medium btn-ghost">
               {stage.title}
             </button>
             <span className={`text-[11px] px-2 py-0.5 rounded-full border ${STATUS_STYLE[stage.status]}`}>
@@ -91,7 +91,7 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
         </div>
 
         {canEdit && (
-          <button onClick={removeStage} className="text-muted hover:text-amber" title="删除阶段">
+          <button onClick={removeStage} className="p-1.5 btn-line btn-warn" title="删除阶段">
             <Trash2 className="h-4 w-4" />
           </button>
         )}
@@ -140,9 +140,7 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
               <li key={task.id} className="flex items-center gap-2 text-sm group">
                 <button
                   onClick={() => toggleTask(task)}
-                  className={`h-4 w-4 shrink-0 rounded border grid place-items-center transition ${
-                    task.status === 'done' ? 'bg-cyan border-cyan text-ink' : 'hairline hover:border-cyan/60'
-                  }`}
+                  className={`check h-4 w-4 shrink-0 grid place-items-center ${task.status === 'done' ? 'check-on' : ''}`}
                   title={task.status === 'done' ? '标记为未完成' : '标记完成'}
                 >
                   {task.status === 'done' && <span className="text-[10px] leading-none">✓</span>}
@@ -160,7 +158,10 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
                 )}
                 {task.due_at && <span className="num text-[11px] text-muted">{formatDate(task.due_at)}</span>}
                 {(canEdit || task.created_by === currentUserId) && (
-                  <button onClick={() => removeTask(task.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-amber">
+                  <button
+                    onClick={() => removeTask(task.id)}
+                    className="opacity-0 group-hover:opacity-100 p-1 btn-line btn-warn"
+                  >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 )}
@@ -175,7 +176,7 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
                 value={taskTitle}
                 onChange={(e) => setTaskTitle(e.target.value)}
                 placeholder="加一条待办，回车保存"
-                className="flex-1 min-w-40 rounded-lg bg-ink/70 border hairline px-2.5 py-1.5 text-xs outline-none focus:border-cyan/60"
+                className="flex-1 min-w-40 rounded-lg bg-ink/70 border hairline px-2.5 py-1.5 text-xs outline-none focus:border-vivid/60"
               />
               <select
                 value={assignee}
@@ -199,7 +200,7 @@ export function StageCard({ projectId, stage, index, members, canEdit, currentUs
                 <input type="checkbox" checked={isPrivate} onChange={(e) => setIsPrivate(e.target.checked)} />
                 仅我可见
               </label>
-              <button type="submit" className="p-1.5 rounded-lg bg-cyan/15 text-cyan border border-cyan/40">
+              <button type="submit" className="p-1.5 btn-tonal">
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </form>

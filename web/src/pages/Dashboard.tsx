@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Lock, Plus, Users } from 'lucide-react';
 import { api } from '../api';
+import { RollingNumber } from '../components/RollingNumber';
 import { useApp } from '../store';
 import type { Project } from '../types';
 import { relativeTime } from '../utils';
@@ -10,11 +11,11 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (id: strin
   return (
     <button
       onClick={() => onOpen(project.id)}
-      className="panel p-4 text-left hover:border-cyan/50 transition group w-full"
+      className="panel lift p-4 text-left group w-full"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="font-medium truncate group-hover:text-cyan transition">{project.title}</div>
+          <div className="font-medium truncate group-hover:text-accent transition">{project.title}</div>
           <div className="text-xs text-muted line-clamp-1 mt-0.5">{project.goal}</div>
         </div>
         {project.visibility === 'private' ? (
@@ -22,7 +23,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (id: strin
             <Lock className="h-3 w-3" /> 私人
           </span>
         ) : (
-          <span className="shrink-0 inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-cyan/10 border border-cyan/30 text-cyan">
+          <span className="shrink-0 inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-vivid/10 border border-vivid/30 text-accent">
             <Users className="h-3 w-3" /> 共享
           </span>
         )}
@@ -31,10 +32,12 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (id: strin
       <div className="mt-4">
         <div className="flex items-center justify-between text-xs text-muted mb-1.5">
           <span className="truncate">当前：{project.currentStage ?? '已收尾'}</span>
-          <span className="num text-ink-text">{percent}%</span>
+          <span className="shrink-0">
+            <RollingNumber value={percent} className="display text-ink-text text-sm" />%
+          </span>
         </div>
-        <div className="h-1.5 rounded-full bg-ink overflow-hidden">
-          <div className="h-full bg-cyan transition-all" style={{ width: `${percent}%` }} />
+        <div className="meter">
+          <div className="meter-fill" style={{ width: `${percent}%` }} />
         </div>
       </div>
 
@@ -74,7 +77,7 @@ export function Dashboard({ onOpen, onNew }: { onOpen: (id: string) => void; onN
   }, [version]);
 
   return (
-    <div className="space-y-8">
+    <div className="view space-y-8">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">我的事项</h1>
@@ -82,7 +85,7 @@ export function Dashboard({ onOpen, onNew }: { onOpen: (id: string) => void; onN
         </div>
         <button
           onClick={onNew}
-          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan text-ink text-sm font-medium hover:brightness-110"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 btn-primary text-sm"
         >
           <Plus className="h-4 w-4" /> 新建
         </button>
@@ -96,7 +99,7 @@ export function Dashboard({ onOpen, onNew }: { onOpen: (id: string) => void; onN
           <div className="text-sm text-muted">还没有事项。把要做的事告诉管家，AI 会帮你拆成流程。</div>
           <button
             onClick={onNew}
-            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan text-ink text-sm font-medium"
+            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 btn-primary text-sm"
           >
             <Plus className="h-4 w-4" /> 说一件事
           </button>
@@ -121,7 +124,7 @@ export function Dashboard({ onOpen, onNew }: { onOpen: (id: string) => void; onN
       {sharedProjects.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-cyan" />
+            <Users className="h-4 w-4 text-accent" />
             <h2 className="text-sm font-medium">共享项目</h2>
             <span className="text-xs text-muted">参与人实时同步</span>
           </div>
